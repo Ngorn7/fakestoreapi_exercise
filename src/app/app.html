@@ -1,37 +1,25 @@
-<app-navbar/>
+<app-navbar [cartItems]="cartItems()" />
 
 <div class="container">
-
-
-
-
-<!-- <h2>Counter App</h2>
+  <!-- <h2>Counter App</h2>
 
 <label for=""> Count : {{count()}} | Double Count {{doubleCount()}}</label>
 <button (click)="increment()">Increment</button>
 <button (click)="reset()">Reset</button> -->
-<div class="row row-cols-md-3 g-4">
-
-
-  @for (pd of products; track $index) {
-  <div class="col"> 
- <section class="card" >
-  <img [src]="pd.image" class="card-img-top" alt="...">
-  <div class="card-body">
-    <h4 class="card-title">{{pd.name}}</h4>
-    <p class="card-text">{{pd.description}}</p>
-    <a href="#" class="btn-solid theme-primary">Add add Cart</a>
+  <div class="row">
+    @for (pd of products; track $index) {
+      <div class="col-4">
+        <section class="card">
+          <img [src]="pd.image" class="card-img-top img-fluid" alt="..." />
+          <div class="card-body">
+            <h4 class="card-title">{{ pd.name }}</h4>
+            <p class="card-text">{{ pd.description }}</p>
+            <button type="button" class="btn-solid theme-primary" (click)="addToCart(pd)">
+              Add to Cart
+            </button>
+          </div>
+        </section>
+      </div>
+    }
   </div>
-</section>
-
-</div>
-  }
-
-
-</div>
-
-
-
-
-
 </div>

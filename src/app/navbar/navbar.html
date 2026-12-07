@@ -21,11 +21,33 @@
       </div>
     </dialog>
 
-    <button type="button" class="btn-solid theme-primary">
+    <button
+      type="button"
+      class="btn-solid theme-primary cart-button"
+      aria-label="Shopping cart"
+      [attr.aria-expanded]="cartOpen()"
+      (click)="toggleCart()"
+    >
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag-dash-fill" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0M6 9.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1z"/>
 </svg>
-   <span class="badge theme-danger">4</span>
+   <span class="badge theme-danger">{{cartCount}}</span>
 </button>
+    @if (cartOpen()) {
+      <section class="cart-panel" aria-label="Shopping cart contents">
+        <h2>Shopping cart</h2>
+        @if (cartItems.length === 0) {
+          <p>Your cart is empty.</p>
+        } @else {
+          @for (item of cartItems; track item.name) {
+            <article class="cart-item">
+              <h3>{{item.name}} <span>× {{item.quantity}}</span></h3>
+              <p>{{item.description}}</p>
+              <p>${{item.price.toFixed(2)}}</p>
+            </article>
+          }
+        }
+      </section>
+    }
   </div>
 </nav>

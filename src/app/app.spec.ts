@@ -3,6 +3,7 @@ import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
     })
@@ -15,10 +16,27 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('adds products to local storage and shows their descriptions and quantities in the cart', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, modern-angular22');
+
+    fixture.detectChanges();
+    const addButton = compiled.querySelector<HTMLButtonElement>('.card button');
+    expect(addButton).toBeTruthy();
+
+    addButton?.click();
+    addButton?.click();
+    fixture.detectChanges();
+
+    const savedItems = JSON.parse(localStorage.getItem('cartItems') ?? '[]');
+    expect(savedItems[0].description).toBe('Comfortable cotton everyday T-shirt.');
+    expect(savedItems[0].quantity).toBe(2);
+    expect(compiled.querySelector('.cart-button .badge')?.textContent?.trim()).toBe('2');
+
+    compiled.querySelector<HTMLButtonElement>('.cart-button')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.cart-panel')?.textContent).toContain(
+      'Comfortable cotton everyday T-shirt.',
+    );
   });
 });

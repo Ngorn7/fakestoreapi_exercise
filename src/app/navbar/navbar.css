@@ -1,0 +1,44 @@
+.navbar .container-fluid {
+  position: relative;
+}
+
+.cart-button {
+  position: relative;
+}
+
+.cart-panel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.5rem);
+  right: 1rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 1rem;
+  background: white;
+  color: #212529;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+}
+
+.cart-panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.cart-item + .cart-item {
+  padding-top: 0.75rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.cart-item h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.cart-item p {
+  margin-bottom: 0.5rem;
+}
