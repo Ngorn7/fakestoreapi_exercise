@@ -1,4 +1,4 @@
-import { Component, Input, signal } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 
 interface CartItem {
   name: string;
@@ -15,8 +15,17 @@ interface CartItem {
 })
 export class Navbar {
   @Input() cartItems: CartItem[] = [];
+  @Input() searchTerm = '';
+  @Output() readonly searchTermChange = new EventEmitter<string>();
 
   protected readonly cartOpen = signal(false);
+
+  protected onSearchInput(event: Event): void {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) {
+      this.searchTermChange.emit(target.value);
+    }
+  }
 
   protected get cartCount(): number {
     return this.cartItems.reduce((total, item) => total + item.quantity, 0);

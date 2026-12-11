@@ -1,4 +1,8 @@
-<app-navbar [cartItems]="cartItems()" />
+<app-navbar
+  [cartItems]="cartItems()"
+  [searchTerm]="searchTerm()"
+  (searchTermChange)="setSearchTerm($event)"
+/>
 
 <div class="container">
   <!-- <h2>Counter App</h2>
@@ -6,20 +10,34 @@
 <label for=""> Count : {{count()}} | Double Count {{doubleCount()}}</label>
 <button (click)="increment()">Increment</button>
 <button (click)="reset()">Reset</button> -->
-  <div class="row">
-    @for (pd of products; track $index) {
-      <div class="col-4">
-        <section class="card">
-          <img [src]="pd.image" class="card-img-top img-fluid" alt="..." />
-          <div class="card-body">
-            <h4 class="card-title">{{ pd.name }}</h4>
-            <p class="card-text">{{ pd.description }}</p>
-            <button type="button" class="btn-solid theme-primary" (click)="addToCart(pd)">
-              Add to Cart
-            </button>
-          </div>
-        </section>
-      </div>
+  <div class="row g-4">
+    @if (productsLoading()) {
+      <p role="status">Loading products...</p>
+    } @else if (productsError(); as error) {
+      <p role="alert">{{ error }}</p>
+    } @else {
+      @for (pd of filteredProducts(); track pd.id) {
+        <div class="col-4">
+          <section class="card">
+            <img [src]="pd.image" class="card-img-top img-fluid product-image" [alt]="pd.name" />
+            <div class="card-body">
+              <h4 class="card-title">{{ pd.name }}</h4>
+              <p class="card-text">{{ pd.category }}</p>
+              <p class="card-text">{{ pd.description }}</p>
+              <p class="card-text">${{ pd.price.toFixed(2) }}</p>
+              <button type="button" class="btn-solid theme-primary" (click)="addToCart(pd)">
+                Add to Cart
+              </button>
+            </div>
+          </section>
+        </div>
+      } @empty {
+        @if (searchTerm().trim()) {
+          <p>No products found for "{{ searchTerm() }}".</p>
+        } @else {
+          <p>No products are currently available.</p>
+        }
+      }
     }
   </div>
 </div>
